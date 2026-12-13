@@ -8,7 +8,8 @@ import {AnalyticsScript} from "./AnalyticsScript.tsx";
 
 describe("AnalyticsScript", () => {
     it("loads the tracker and the session recorder through the analytics proxy", () => {
-        const analyticsScripts: ReactElement[] = AnalyticsScript().props.children;
+        process.env.UMAMI_URL = "https://umami.example.com";
+        const analyticsScripts: ReactElement[] = AnalyticsScript()!.props.children;
         assert.deepEqual(analyticsScripts.map(({type, props}) => ({type, props})), [
             {
                 type: Script,
@@ -31,6 +32,11 @@ describe("AnalyticsScript", () => {
                 },
             },
         ]);
+    });
+
+    it("renders nothing when no upstream Umami server is configured", () => {
+        delete process.env.UMAMI_URL;
+        assert.equal(AnalyticsScript(), null);
     });
 });
 

@@ -1,14 +1,13 @@
 "use client";
 
-import {Box, Button, IconButton, Modal} from "@mui/material";
+import {Box, IconButton, Modal} from "@mui/material";
 import {useState} from "react";
 import CloseIcon from '@mui/icons-material/Close';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import DescriptionIcon from '@mui/icons-material/Description';
 import {profile} from "@/data/profile";
 import {siteMetadata} from "@/data/site";
-import {accentButtonStyle} from "@/components/ui/styles";
 import {analyticsEventNames, buildAnalyticsEventAttributes} from "@/lib/analytics";
-import {accentAlpha} from "@/theme/tokens";
+import {accentAlpha, colors} from "@/theme/tokens";
 
 const RESUME_TITLE = `${profile.name}'s Resume`;
 
@@ -47,20 +46,37 @@ function ResumeDialog({isOpen, onClose}: { isOpen: boolean; onClose: () => void 
     );
 }
 
-export function ResumeButton() {
+export function ResumeLink({children}: { children: React.ReactNode }) {
     const [isResumeOpen, setIsResumeOpen] = useState(false);
     return (
         <>
-            <Button
-                fullWidth
-                variant="outlined"
-                endIcon={<OpenInNewIcon/>}
+            <Box
+                component="button"
+                type="button"
                 onClick={() => setIsResumeOpen(true)}
                 {...buildAnalyticsEventAttributes(analyticsEventNames.resumeOpened, {url: siteMetadata.resumePath})}
-                sx={{mt: 2, whiteSpace: 'nowrap', ...accentButtonStyle}}
+                sx={{
+                    font: 'inherit',
+                    p: 0,
+                    border: 0,
+                    background: 'none',
+                    cursor: 'pointer',
+                    color: colors.accent,
+                    fontWeight: 600,
+                    textDecoration: 'underline',
+                    textDecorationColor: accentAlpha(0.4),
+                    textUnderlineOffset: '0.2em',
+                    verticalAlign: 'baseline',
+                    transition: 'text-decoration-color 0.2s ease',
+                    '&:hover, &:focus-visible': {
+                        textDecorationColor: colors.accent,
+                        outline: 'none',
+                    },
+                }}
             >
-                View My Resume (PDF)
-            </Button>
+                {children}
+                <DescriptionIcon aria-hidden sx={{fontSize: '0.95em', ml: '0.3em', verticalAlign: '-0.15em'}}/>
+            </Box>
             <ResumeDialog isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)}/>
         </>
     );

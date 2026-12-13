@@ -6,8 +6,14 @@ import {
     ANALYTICS_PROXY_TRACKER_SCRIPT_PATH,
     UMAMI_WEBSITE_ID,
 } from "@/lib/analytics";
+import {resolveUmamiServerUrl} from "@/lib/server/umami-collect";
 
 export function AnalyticsScript() {
+    // Without an upstream Umami server, the /ux proxy returns 404 for these
+    // scripts. Skip rendering them so the browser never makes a request that
+    // can't be served (notably in local dev, where UMAMI_URL is unset).
+    if (!resolveUmamiServerUrl()) return null;
+
     return (
         <>
             <Script

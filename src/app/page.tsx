@@ -22,7 +22,6 @@ export default function HomePage() {
             <Spotlight/>
             <CommandMenu/>
             <PageLayout sidebar={<ProfileCard/>}>
-                <SoftDivider sx={{display: {lg: 'none'}, mb: 4}}/>
                 <AboutSection/>
                 <ExperienceSection/>
                 <SoftDivider/>

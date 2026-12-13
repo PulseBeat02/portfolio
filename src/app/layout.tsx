@@ -1,16 +1,22 @@
 import "@/app/globals.css";
 import type {Metadata} from 'next';
-import {Inter} from 'next/font/google';
+import {Geist, Geist_Mono} from 'next/font/google';
 import React from "react";
 import {AnalyticsScript} from "@/components/analytics/AnalyticsScript";
 import {AppProviders} from "@/components/providers/AppProviders";
 import {SITE_URL, siteMetadata} from "@/data/site";
 import {buildPersonStructuredData, serializeStructuredData} from "@/lib/structured-data";
 
-const interFont = Inter({
+const geistSans = Geist({
     subsets: ['latin'],
     display: 'swap',
-    variable: '--font-inter',
+    variable: '--font-geist',
+});
+
+const geistMono = Geist_Mono({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-geist-mono',
 });
 
 const RESET_SCROLL_ON_RELOAD_SCRIPT = "history.scrollRestoration='manual';scrollTo(0,0);";
@@ -41,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={interFont.variable}>
+        <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
         <body>
         <script dangerouslySetInnerHTML={{__html: RESET_SCROLL_ON_RELOAD_SCRIPT}}/>
         <script

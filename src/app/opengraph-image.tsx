@@ -39,7 +39,6 @@ export default function OpenGraphImage() {
                 <div style={{display: "flex", flexDirection: "column", maxWidth: 620}}>
                     <div style={{fontSize: 84, fontWeight: 700, lineHeight: 1.1}}>{profile.name}</div>
                     <div style={{fontSize: 40, color: colors.textSecondary, marginTop: 12}}>{profile.title}</div>
-                    <div style={{fontSize: 28, color: colors.textMuted, marginTop: 28, lineHeight: 1.4}}>{profile.tagline}</div>
                     <div style={{fontSize: 28, color: colors.accent, marginTop: 36}}>brandonli.me</div>
                 </div>
             </div>

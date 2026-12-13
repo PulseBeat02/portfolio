@@ -3,14 +3,25 @@ import {accentAlpha, colors, whiteAlpha} from "@/theme/tokens";
 export const dimSiblingsOnHover = {
     '@media (hover: hover)': {
         '& > *:hover ~ *, & > *:has(~ *:hover)': {
-            filter: 'blur(2px)',
-            opacity: 0.7,
+            filter: 'blur(1px)',
+            opacity: 0.85,
+        },
+    },
+} as const;
+
+// The social icons already scale up on hover, so they need only a faint dim on
+// their siblings, no blur.
+export const dimSocialSiblingsOnHover = {
+    '@media (hover: hover)': {
+        '& > *:hover ~ *, & > *:has(~ *:hover)': {
+            opacity: 0.6,
         },
     },
 } as const;
 
 export const metadataTextStyle = {
     color: colors.textMuted,
+    fontFamily: 'var(--font-geist-mono), ui-monospace, monospace',
     fontSize: '0.8rem',
     fontVariantNumeric: 'tabular-nums',
     whiteSpace: 'nowrap',

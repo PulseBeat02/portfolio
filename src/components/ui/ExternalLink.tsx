@@ -10,7 +10,7 @@ export function ExternalLink({href, children}: { href: string; children: React.R
             href={href}
             {...EXTERNAL_LINK_ATTRIBUTES}
             sx={{
-                fontWeight: 'bold',
+                fontWeight: 'inherit',
                 color: colors.textPrimary,
                 textDecoration: 'none',
                 transition: 'color 0.3s',

@@ -1,4 +1,4 @@
-import {Box} from "@mui/material";
+import {Box, Typography} from "@mui/material";
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import {projects, type ProjectItem} from "@/data/projects";
 import {SECTIONS} from "@/data/sections";
@@ -63,9 +63,9 @@ function ProjectEntry({project, repositoryStats, isLastEntry}: {
         >
             <TimelineHeader
                 title={<ProjectTitleLink project={project}/>}
-                subtitle={project.description}
                 metadata={repositoryStats && <RepositoryStatsLabel stats={repositoryStats}/>}
             />
+            <Typography variant="body2" sx={{mt: 1}}>{project.description}</Typography>
             <TechChips technologies={project.technologies} marginTop={1.5}/>
         </TimelineItem>
     );

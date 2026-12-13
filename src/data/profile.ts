@@ -12,7 +12,6 @@ export const profile = {
     name: "Brandon Li",
     handle: "PulseBeat02",
     title: "Software Engineer",
-    tagline: "I like to build fun low-level projects no one has ever thought of...",
     university: "University of California, Los Angeles",
     photoPath: "/images/profile/selfie.webp",
 } as const;

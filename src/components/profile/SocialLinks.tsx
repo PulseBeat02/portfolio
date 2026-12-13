@@ -1,7 +1,7 @@
 import {Box} from "@mui/material";
 import {socialLinks, type SocialLink} from "@/data/profile";
 import {EXTERNAL_LINK_ATTRIBUTES} from "@/components/ui/ExternalLink";
-import {dimSiblingsOnHover} from "@/components/ui/styles";
+import {dimSocialSiblingsOnHover} from "@/components/ui/styles";
 import {analyticsEventNames, buildAnalyticsEventAttributes} from "@/lib/analytics";
 import {easings} from "@/theme/tokens";
 
@@ -30,7 +30,7 @@ function SocialIconLink({Icon, href, label}: SocialLink) {
 
 export function SocialLinks() {
     return (
-        <Box sx={{mt: 2.5, display: 'flex', flexWrap: 'nowrap', justifyContent: 'space-between', gap: 1, ...dimSiblingsOnHover}}>
+        <Box sx={{mt: 2.5, display: 'flex', flexWrap: 'nowrap', gap: '10px', ...dimSocialSiblingsOnHover}}>
             {socialLinks.map((socialLink) => (
                 <SocialIconLink key={socialLink.label} {...socialLink}/>
             ))}

@@ -10,7 +10,7 @@ export function ProfilePhoto({sizingStyles}: { sizingStyles: SxProps<Theme> }) {
     return (
         <Box className="fade-in" sx={[{
             position: 'relative',
-            flexShrink: 0,
+            flex: 'none',
             aspectRatio: '1',
             borderRadius: '50%',
             overflow: 'hidden',
