@@ -16,9 +16,9 @@ const whenStackedLayout = (styles: object) => ({
 function ProfileText() {
     return (
         <Fade>
-            <Typography variant="h3" component="h1">{profile.name}</Typography>
-            <Typography variant="h4" component="p" sx={{fontSize: "1.25rem"}}>{profile.title}</Typography>
-            <SocialLinks/>
+            <Typography variant="h3" component="h1" sx={{...whenStackedLayout({textAlign: 'center'})}}>{profile.name}</Typography>
+            <Typography variant="h4" component="p" sx={{fontSize: "1.25rem", ...whenStackedLayout({textAlign: 'center'})}}>{profile.title}</Typography>
+            <SocialLinks stackedStyles={whenStackedLayout({justifyContent: 'center'})}/>
         </Fade>
     );
 }
@@ -35,7 +35,7 @@ export function ProfileCard() {
                 transform: {xs: 'translateX(-4%)', lg: 'none'},
                 width: {lg: 'fit-content'},
                 mx: {lg: 'auto'},
-                ...whenStackedLayout({flexDirection: 'column-reverse', alignItems: 'flex-start', gap: 2}),
+                ...whenStackedLayout({flexDirection: 'column', alignItems: 'center', gap: 2, transform: 'none'}),
             }}>
                 <Box sx={{
                     flex: {xs: '0 1 auto', lg: 'none'},

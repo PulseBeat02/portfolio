@@ -28,9 +28,9 @@ function SocialIconLink({Icon, href, label}: SocialLink) {
     );
 }
 
-export function SocialLinks() {
+export function SocialLinks({stackedStyles}: {stackedStyles?: object}) {
     return (
-        <Box sx={{mt: 2.5, display: 'flex', flexWrap: 'nowrap', gap: '10px', ...dimSocialSiblingsOnHover}}>
+        <Box sx={{mt: 2.5, display: 'flex', flexWrap: 'nowrap', gap: '10px', ...dimSocialSiblingsOnHover, ...stackedStyles}}>
             {socialLinks.map((socialLink) => (
                 <SocialIconLink key={socialLink.label} {...socialLink}/>
             ))}
