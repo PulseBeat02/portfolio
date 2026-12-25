@@ -33,7 +33,7 @@ export function TimelineItem({icon, children, isLastEntry, hoverStyles}: Timelin
             }, ...(Array.isArray(hoverStyles) ? hoverStyles : [hoverStyles])]}
         >
             <TimelineRail isLastEntry={isLastEntry}/>
-            <Reveal durationSeconds={motionTimings.timelineEntrySeconds} style={{position: 'relative', zIndex: 1}}>
+            <Reveal durationSeconds={motionTimings.timelineEntrySeconds}>
                 {icon}
             </Reveal>
             <Reveal durationSeconds={motionTimings.timelineEntrySeconds} style={{minWidth: 0}}>

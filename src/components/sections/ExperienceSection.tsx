@@ -60,7 +60,7 @@ export function ExperienceSection() {
                     <ExperienceEntry
                         key={`${experience.company}-${experience.period}`}
                         experience={experience}
-                        isCurrentRole={entryIndex === 0}
+                        isCurrentRole={experience.isCurrent ?? false}
                         isLastEntry={entryIndex === experiences.length - 1}
                     />
                 ))}

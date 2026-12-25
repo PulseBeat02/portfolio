@@ -6,6 +6,7 @@ export interface ExperienceItem {
     technologies: string[];
     websiteUrl: string;
     logoPath: string;
+    isCurrent?: boolean;
 }
 
 export const experiences: ExperienceItem[] = [
@@ -16,7 +17,8 @@ export const experiences: ExperienceItem[] = [
         period: "Sep 2026 - Dec 2026",
         technologies: ["MCP", "AI Agents", "A2A", "Authentication", "AWS", "Testing"],
         websiteUrl: "https://aws.amazon.com/",
-        logoPath: "/images/logos/aws.webp"
+        logoPath: "/images/logos/aws.webp",
+        isCurrent: true
     },
     {
         company: "Google (YouTube)",
