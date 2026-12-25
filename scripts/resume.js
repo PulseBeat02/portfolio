@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import {fileURLToPath} from "url";
 import {setTimeout as sleep} from "timers/promises";
 import {
     paths, documents, github, youtube, latex, fetchTimeoutMs, rounding,
@@ -43,7 +44,7 @@ function fetchWithTimeout(url, requestInit = {}, timeoutMs = fetchTimeoutMs) {
     return fetch(url, {...requestInit, signal: AbortSignal.timeout(timeoutMs)});
 }
 
-async function fetchGitHubStats(owner, repositoryName) {
+export async function fetchGitHubStats(owner, repositoryName) {
     const requestHeaders = {"User-Agent": "resume-compiler", Accept: "application/vnd.github+json"};
     if (process.env.GITHUB_TOKEN) {
         requestHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -54,8 +55,12 @@ async function fetchGitHubStats(owner, repositoryName) {
             console.warn(`GitHub API error for ${owner}/${repositoryName}: ${response.status}`);
             return null;
         }
-        const repository = await response.json();
-        return {stars: repository.stargazers_count, forks: repository.forks_count};
+        const {stargazers_count: stars, forks_count: forks} = await response.json();
+        if (typeof stars !== "number" || typeof forks !== "number") {
+            console.warn(`GitHub API returned no star and fork counts for ${owner}/${repositoryName}`);
+            return null;
+        }
+        return {stars, forks};
     } catch (error) {
         console.warn(`Failed to fetch GitHub stats for ${owner}/${repositoryName}:`, error.message);
         return null;
@@ -180,9 +185,16 @@ function maskSensitiveText(sensitiveText) {
     return maskedText.length > redactionMaxLength ? "X".repeat(redactionMaxLength) : maskedText;
 }
 
-function redactTexSource(texSource) {
+export function redactTexSource(texSource) {
+    // The labels are reported instead of the values because CI logs may be public.
+    const unmatchedLabels = redactionPatterns
+        .filter(({pattern, required}) => required && texSource.search(pattern) === -1)
+        .map(({label}) => label);
+    if (unmatchedLabels.length > 0) {
+        throw new Error(`Redaction patterns no longer match the template: ${unmatchedLabels.join(", ")}`);
+    }
     const redactedTexSource = redactionPatterns.reduce(
-        (partiallyRedactedSource, redactionPattern) => partiallyRedactedSource.replace(redactionPattern, maskSensitiveText),
+        (partiallyRedactedSource, {pattern}) => partiallyRedactedSource.replace(pattern, maskSensitiveText),
         texSource,
     );
     // Redacted URLs are not valid link targets, so render links as plain underlined text.
@@ -213,9 +225,15 @@ async function compileAllDocuments() {
     }
 }
 
-try {
-    await compileAllDocuments();
-} catch (error) {
-    console.error(error.message);
-    process.exit(1);
+export function isDirectExecution(entryFilePath, moduleUrl) {
+    return entryFilePath !== undefined && fs.realpathSync(entryFilePath) === fs.realpathSync(fileURLToPath(moduleUrl));
+}
+
+if (isDirectExecution(process.argv[1], import.meta.url)) {
+    try {
+        await compileAllDocuments();
+    } catch (error) {
+        console.error(error.message);
+        process.exit(1);
+    }
 }

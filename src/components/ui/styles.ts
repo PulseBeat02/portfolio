@@ -3,8 +3,7 @@ import {accentAlpha, colors, whiteAlpha} from "@/theme/tokens";
 export const dimSiblingsOnHover = {
     '@media (hover: hover)': {
         '& > *:hover ~ *, & > *:has(~ *:hover)': {
-            filter: 'blur(1px)',
-            opacity: 0.85,
+            filter: 'blur(1px) opacity(0.85)',
         },
     },
 } as const;

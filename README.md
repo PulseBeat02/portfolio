@@ -2,6 +2,12 @@
 
 This is my personal developer portfolio, written in Typescript with React and Next.js.
 
+## Resume PDFs
+
+`npm run dev` and `npm run build` serve the PDFs committed in `public/documents`. They are regenerated from `tex/` by
+the Update Resume workflow, or by running `npm run compile-resume`, which needs network access to the LaTeX compile
+service.
+
 ## Configuration
 
 | Environment variable | Required | Purpose                                                                                                        |

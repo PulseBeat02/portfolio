@@ -13,7 +13,13 @@ interface SectionProps {
 export function Section({section, children, sx}: SectionProps) {
     const headingId = `${section.id}-heading`;
     return (
-        <Box component="section" id={section.id} aria-labelledby={headingId} sx={sx}>
+        <Box
+            component="section"
+            id={section.id}
+            tabIndex={-1}
+            aria-labelledby={headingId}
+            sx={[{outline: 'none'}, ...(Array.isArray(sx) ? sx : [sx])]}
+        >
             <Box sx={{maxWidth: layout.contentMaxWidthPixels, width: '100%', mx: 'auto'}}>
                 <h2 id={headingId} className={visuallyHiddenClassName}>{section.title}</h2>
                 {children}

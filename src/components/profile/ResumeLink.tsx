@@ -1,15 +1,37 @@
 "use client";
 
-import {Box, IconButton, Modal} from "@mui/material";
+import {Box, Button, IconButton, Modal} from "@mui/material";
 import {useState} from "react";
 import CloseIcon from '@mui/icons-material/Close';
 import DescriptionIcon from '@mui/icons-material/Description';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import {profile} from "@/data/profile";
 import {siteMetadata} from "@/data/site";
+import {EXTERNAL_LINK_ATTRIBUTES} from "@/components/ui/ExternalLink";
+import {accentButtonStyle} from "@/components/ui/styles";
 import {analyticsEventNames, buildAnalyticsEventAttributes} from "@/lib/analytics";
 import {accentAlpha, colors} from "@/theme/tokens";
 
 const RESUME_TITLE = `${profile.name}'s Resume`;
+
+export function ResumeDialogHeader({onClose}: { onClose: () => void }) {
+    return (
+        <Box sx={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 0.5}}>
+            <Button
+                size="small"
+                href={siteMetadata.resumePath}
+                {...EXTERNAL_LINK_ATTRIBUTES}
+                endIcon={<OpenInNewIcon/>}
+                sx={{whiteSpace: 'nowrap', ...accentButtonStyle}}
+            >
+                Open in new tab
+            </Button>
+            <IconButton aria-label="Close resume" size="small" onClick={onClose}>
+                <CloseIcon/>
+            </IconButton>
+        </Box>
+    );
+}
 
 function ResumeDialog({isOpen, onClose}: { isOpen: boolean; onClose: () => void }) {
     return (
@@ -31,11 +53,7 @@ function ResumeDialog({isOpen, onClose}: { isOpen: boolean; onClose: () => void 
                 display: 'flex',
                 flexDirection: 'column',
             }}>
-                <Box sx={{display: 'flex', justifyContent: 'flex-end'}}>
-                    <IconButton aria-label="Close resume" size="small" onClick={onClose}>
-                        <CloseIcon/>
-                    </IconButton>
-                </Box>
+                <ResumeDialogHeader onClose={onClose}/>
                 <iframe
                     src={siteMetadata.resumePath}
                     title={RESUME_TITLE}
