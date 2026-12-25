@@ -78,6 +78,18 @@ describe("redactTexSource", () => {
         });
     });
 
+    it("throws with site when only the header site link changes", () => {
+        const sitePattern = findRequiredPattern("site");
+        const changedTemplate = resumeTemplate.replace(sitePattern, "example.com");
+        assert.throws(() => redactTexSource(changedTemplate), /site/);
+    });
+
+    it("throws with github when only the header GitHub link changes", () => {
+        const githubPattern = findRequiredPattern("github");
+        const changedTemplate = resumeTemplate.replace(githubPattern, "github.com/other");
+        assert.throws(() => redactTexSource(changedTemplate), /github/);
+    });
+
     it("checks the original source on every call despite the global flag", () => {
         redactTexSource(resumeTemplate);
         assert.doesNotThrow(() => redactTexSource(resumeTemplate));
